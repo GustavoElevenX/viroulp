@@ -1,34 +1,14 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
 const rows = [
   ["Exibe vários destinos", "Entende a intenção"],
   ["Mesmo caminho para todos", "Jornada adaptada a cada pessoa"],
   ["Registra principalmente cliques", "Registra intenção, avanço e conversão"],
   ["Encaminha o visitante", "Entrega pedido, lead, reserva ou agendamento"],
-  ["A pessoa decide sozinha", "A Virou recomenda o próximo passo"],
+  ["A pessoa decide sozinha", "A SOBE recomenda o próximo passo"],
 ] as const;
 
 export function TraditionalComparison() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.utils.toArray<HTMLElement>(".evolution-row").forEach((row) => {
-      const timeline = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } });
-      timeline.from(row.querySelector(".evolution-left"), { x: -20, opacity: 0 })
-        .from(row.querySelector(".evolution-divider"), { scaleX: 0, duration: .35 })
-        .from(row.querySelector(".evolution-right"), { x: 20, opacity: 0 }, "-=.15");
-    });
-  }, { scope: root });
-
   return (
-    <section className="evolution-section virou-section" ref={root}>
+    <section className="evolution-section virou-section">
       <div className="virou-container virou-narrow">
         <h2 className="section-title">Organizar links é útil. Conduzir decisões é melhor.</h2>
         <div className="evolution-list">

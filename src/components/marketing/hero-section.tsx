@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, CalendarDays, MapPin, RotateCcw, ShoppingBag, FileText } from "lucide-react";
+import { Brand, sobePrimaryLogo } from "@/components/ui/brand";
 
 gsap.registerPlugin(useGSAP);
 
@@ -27,10 +29,10 @@ export function HeroSection() {
     if (reduceMotion.current) return;
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
     timeline
-      .from(".hero-line", { yPercent: 110, opacity: 0, duration: .8, stagger: .1 })
-      .from(".hero-copy__body, .hero-actions, .hero-safety", { y: 20, opacity: 0, duration: .65, stagger: .08 }, "-=.35")
-      .from(".hero-phone", { y: 34, opacity: 0, duration: .85 }, "-=.75")
-      .from(".hero-curve-path", { strokeDashoffset: 1000, opacity: 0, duration: .8 }, "-=.55");
+      .from(".hero-line", { yPercent: 105, duration: .72, stagger: .08 })
+      .from(".hero-copy__body, .hero-actions, .hero-safety, .hero-proof", { y: 16, duration: .52, stagger: .06 }, "-=.28")
+      .from(".hero-demo", { y: 24, scale: .985, duration: .72 }, "-=.58")
+      .from(".hero-curve-path", { strokeDashoffset: 1000, duration: .8 }, "-=.55");
   }, { scope: root });
 
   const schedule = useCallback(() => {
@@ -58,27 +60,35 @@ export function HeroSection() {
 
   return (
     <section className="hero" ref={root}>
+      <div className="hero-grid" aria-hidden="true" />
       <div className="virou-container hero__inner">
         <div className="hero-copy">
           <h1 className="hero-title">
-            <span className="hero-title__mask"><span className="hero-line">Transforme o link da sua bio em</span></span>{" "}
+            <span className="hero-title__mask"><span className="hero-line">Transforme o link da sua bio em</span></span>
             <span className="hero-title__mask"><span className="hero-line hero-title__accent">pedidos, orçamentos e agendamentos.</span></span>
           </h1>
-          <p className="hero-copy__body">A Virou cria uma bio inteligente que entende o que cada pessoa procura e conduz até a ação certa — pedir, agendar, solicitar orçamento, reservar ou falar com você.</p>
+          <p className="hero-copy__body">A SOBE cria uma bio inteligente que entende o que cada pessoa procura e conduz até a ação certa — pedir, agendar, solicitar orçamento, reservar ou falar com você.</p>
           <div className="hero-actions">
             <a className="virou-button" href="/app/onboarding">Criar minha bio grátis <ArrowRight aria-hidden="true" /></a>
-            <a className="virou-button virou-button--ghost" href="/casadesucosmix">Ver uma bio funcionando <ArrowRight aria-hidden="true" /></a>
+            <a className="virou-button virou-button--ghost" href="#exemplos">Explorar demonstrações <ArrowRight aria-hidden="true" /></a>
           </div>
           <p className="hero-safety">Sem código <span>·</span> Pronta em minutos <span>·</span> Personalizada para o seu negócio</p>
+          <div className="hero-proof" aria-label="Resultados que a SOBE ajuda a organizar">
+            <span>Pedidos</span><span>Orçamentos</span><span>Agendamentos</span><span>Reservas</span>
+          </div>
         </div>
 
         <div className="hero-demo">
+          <div className="hero-brand-scene" aria-hidden="true">
+            <Image src={sobePrimaryLogo} alt="" preload unoptimized sizes="430px" />
+          </div>
           <svg className="hero-curve" viewBox="0 0 620 700" aria-hidden="true">
             <path className="hero-curve-path" d="M18 620C160 612 122 188 350 204c128 9 141 168 248 109" />
           </svg>
-          <div className="phone hero-phone" aria-label="Demonstração interativa da Virou">
+          <div className="phone hero-phone" aria-label="Demonstração interativa da SOBE">
             <div className="phone__top"><span>9:41</span><span className="phone__sensor" /><span>● ●</span></div>
             <div className="phone__screen" aria-live="polite">
+              <div className="phone__brand"><Brand tone="light" /><span>bio inteligente</span></div>
               {step === 0 ? (
                 <>
                   <p className="phone__title">O que você deseja fazer hoje?</p>

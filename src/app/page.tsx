@@ -1,5 +1,5 @@
-import { VirouLanding } from "@/components/marketing/virou-landing";
+import { SobeLanding } from "@/components/marketing/virou-landing";
 
 export default function HomePage() {
-  return <VirouLanding />;
+  return <SobeLanding />;
 }

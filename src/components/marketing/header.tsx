@@ -8,8 +8,7 @@ import { Brand } from "@/components/ui/brand";
 const nav = [
   ["Como funciona", "/#como-funciona"],
   ["Para quem é", "/#para-quem-e"],
-  ["Exemplos", "/#exemplos"],
-  ["Planos", "/pricing"],
+  ["Demonstrações", "/#exemplos"],
 ] as const;
 
 export function Header() {
@@ -33,12 +32,11 @@ export function Header() {
   return (
     <header className={`site-header ${scrolled || open ? "site-header--solid" : ""}`}>
       <div className="site-header__inner virou-container">
-        <Link href="/" aria-label="Virou — início"><Brand /></Link>
+        <Link href="/" aria-label="SOBE — início"><Brand preload /></Link>
         <nav className="site-nav" aria-label="Navegação principal">
           {nav.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
         </nav>
         <div className="site-header__actions">
-          <a className="header-login" href="/login">Entrar</a>
           <a className="virou-button virou-button--small" href="/app/onboarding">Criar grátis</a>
         </div>
         <button
@@ -55,7 +53,6 @@ export function Header() {
       <div id="mobile-navigation" className={`mobile-nav ${open ? "mobile-nav--open" : ""}`}>
         <nav aria-label="Navegação mobile">
           {nav.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-          <a href="/login" onClick={() => setOpen(false)}>Entrar</a>
           <a className="virou-button" href="/app/onboarding" onClick={() => setOpen(false)}>Criar grátis</a>
         </nav>
       </div>

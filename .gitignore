@@ -15,3 +15,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Local design and QA artifacts
+.impeccable/
+.tmp/
+debug.log
+DESIGN-REPAIR.md
+public/brand/virou-*.webp

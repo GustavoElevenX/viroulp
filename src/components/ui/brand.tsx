@@ -1,26 +1,29 @@
 import Image from "next/image";
-import logoHorizontal from "../../../imagens/logos/Logo 3.png";
-import logoSymbol from "../../../imagens/logos/Logo Principal.png";
+import primaryLogo from "../../../imagens/logos/Logo Simbolo Sobe.png";
 
 type BrandProps = {
   tone?: "light" | "dark";
   compact?: boolean;
   className?: string;
+  preload?: boolean;
 };
 
-export function Brand({ tone = "light", compact = false, className = "" }: BrandProps) {
+export const sobePrimaryLogo = primaryLogo;
+
+export function Brand({ tone = "light", compact = false, className = "", preload = false }: BrandProps) {
   return (
-    <span className={`brand brand--${tone} ${compact ? "brand--compact" : ""} ${className}`} aria-label="Virou">
+    <span className={`brand brand--${tone} ${compact ? "brand--compact" : ""} ${className}`} aria-label="SOBE">
       <span className="brand__asset" aria-hidden="true">
         <Image
           className="brand__art"
-          src={compact ? logoSymbol : logoHorizontal}
+          src={primaryLogo}
           alt=""
-          width={compact ? 124 : 236}
-          height={compact ? 83 : 157}
-          sizes={compact ? "48px" : "132px"}
+          sizes={compact ? "64px" : "(max-width: 760px) 38px, 44px"}
+          preload={preload}
+          quality={90}
         />
       </span>
+      {!compact && <span className="brand__name">SOBE</span>}
     </span>
   );
 }

@@ -15,9 +15,9 @@ export function FinalCta() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timeline = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 65%", once: true } });
     timeline.fromTo(".final-line", { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" })
-      .from(".attention-word", { yPercent: 100, opacity: 0, duration: .55 }, 0)
-      .from(".action-word", { yPercent: 100, opacity: 0, duration: .55 }, .25)
-      .from(".final-cta__copy, .final-cta .virou-button, .final-signature", { y: 22, opacity: 0, stagger: .1 }, .45);
+      .from(".attention-word", { yPercent: 100, duration: .55 }, 0)
+      .from(".action-word", { yPercent: 100, duration: .55 }, .25)
+      .from(".final-cta__copy, .final-cta .virou-button, .final-signature", { y: 22, stagger: .1 }, .45);
   }, { scope: root });
 
   return (
